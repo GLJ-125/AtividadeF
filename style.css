@@ -1,0 +1,366 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+.cabecalho {
+    background: #fff;
+    padding: 25px 5%;
+    border-bottom: 1px solid #ddd;
+}
+
+.cabecalho h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.cabecalho p {
+    font-size: 14px;
+    color: #777;
+}
+
+.container {
+    width: 90%;
+    max-width: 1350px;
+    margin: 30px auto;
+}
+
+.indicadores {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.indicador {
+    flex: 1;
+    background: #fff;
+    padding: 18px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+}
+
+.indicador span {
+    display: block;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.indicador strong {
+    font-size: 26px;
+    color: #333;
+}
+
+.quadro {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.coluna {
+    min-height: 320px;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.fazer {
+    background: #fceeee;
+    border-top: 3px solid #df5555;
+}
+
+.fazendo {
+    background: #f2f7e9;
+    border-top: 3px solid #a2c95b;
+}
+
+.feito {
+    background: #eaf4f8;
+    border-top: 3px solid #58aaca;
+}
+
+.titulo-coluna {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.titulo-coluna h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.titulo-coluna span {
+    background: #fff;
+    color: #555;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.tarefas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cartao {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 7px;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.cartao h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+    color: #333;
+}
+
+.cartao p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.prioridade {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.baixa {
+    background: #e5f2e5;
+    color: #477447;
+}
+
+.media {
+    background: #fff2d9;
+    color: #97712a;
+}
+
+.alta {
+    background: #f9e1e1;
+    color: #b44c4c;
+}
+
+.prazo {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+.acoes-cartao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+.acoes-cartao button {
+    background: #f4f4f4;
+    color: #555;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    padding: 7px 9px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.acoes-cartao button:hover {
+    background: #e9e9e9;
+}
+
+.adicionar {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: transparent;
+    border: 1px dashed #bbb;
+    border-radius: 6px;
+    color: #666;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.adicionar:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.grafico-container {
+    background: #fff;
+    padding: 22px;
+    margin-top: 30px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+}
+
+.grafico-container h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.grafico {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    height: 270px;
+    margin: auto;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.modal.ativo {
+    display: flex;
+}
+
+.modal-conteudo {
+    width: 100%;
+    max-width: 430px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.modal-cabecalho h2 {
+    font-size: 20px;
+}
+
+.fechar {
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: #777;
+    cursor: pointer;
+}
+
+#formTarefa {
+    display: flex;
+    flex-direction: column;
+}
+
+#formTarefa label {
+    font-size: 14px;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+#formTarefa input,
+#formTarefa textarea,
+#formTarefa select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+#formTarefa input:focus,
+#formTarefa textarea:focus,
+#formTarefa select:focus {
+    border-color: #888;
+}
+
+#formTarefa textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.botoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.botoes-formulario button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#cancelar {
+    background: #eee;
+    color: #444;
+}
+
+.salvar {
+    background: #477eae;
+    color: #fff;
+}
+
+.salvar:hover {
+    background: #386b99;
+}
+
+@media (max-width: 850px) {
+    .quadro {
+        grid-template-columns: 1fr;
+    }
+
+    .indicadores {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 94%;
+    }
+
+    .cabecalho {
+        padding: 22px 4%;
+    }
+
+    .cabecalho h1 {
+        font-size: 21px;
+    }
+
+    .indicador {
+        padding: 15px;
+    }
+
+    .modal-conteudo {
+        padding: 18px;
+    }
+}
